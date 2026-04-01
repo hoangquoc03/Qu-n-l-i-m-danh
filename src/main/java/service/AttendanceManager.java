@@ -1,0 +1,45 @@
+package service;
+import model.Student;
+import java.util.ArrayList;
+
+public class AttendanceManager implements Manage<Student> {
+    private ArrayList<Student> students = new ArrayList<>();
+
+    @Override
+    public void add(Student item) {
+        students.add(item);
+    }
+
+    @Override
+    public void update(int index, Student item) {
+        if (index >= 0 && index < students.size()) {
+            students.set(index, item);
+            System.out.println("Cập nhật thành công!");
+        } else {
+            System.out.println("Vị trí không hợp lệ!");
+        }
+    }
+
+    @Override
+    public void delete(int index) {
+        if (index >= 0 && index < students.size()) {
+            students.remove(index);
+            System.out.println("Xóa thành công!");
+        } else {
+            System.out.println("Vị trí không hợp lệ!");
+        }
+    }
+
+    @Override
+    public void display() {
+        if (students.isEmpty()) {
+            System.out.println("Danh sách trống!");
+            return;
+        }
+
+        System.out.println("===== DANH SÁCH SINH VIÊN =====");
+        for (int i = 0; i < students.size(); i++) {
+            System.out.println(i + ". " + students.get(i));
+        }
+    }
+}
